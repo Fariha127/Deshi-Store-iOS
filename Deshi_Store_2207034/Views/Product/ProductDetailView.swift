@@ -20,7 +20,7 @@ struct ProductDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
-                ProductImageView(urlString: product.imageURL)
+                ProductPhoto(product: product)
                     .clipShape(RoundedRectangle(cornerRadius: 20))
 
                 VStack(alignment: .leading, spacing: 6) {

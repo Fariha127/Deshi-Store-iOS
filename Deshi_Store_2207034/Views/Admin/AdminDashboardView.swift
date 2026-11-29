@@ -5,9 +5,6 @@ import SwiftUI
 struct AdminDashboardView: View {
     @EnvironmentObject private var auth: AuthViewModel
     @EnvironmentObject private var productsVM: ProductsViewModel
-    @StateObject private var admin = AdminViewModel()
-    @State private var remoteURL = ""
-    @State private var productToDelete: Product?
 
     var body: some View {
         Group {
@@ -23,49 +20,22 @@ struct AdminDashboardView: View {
 
     private var content: some View {
         List {
-            if let message = admin.errorMessage { Section { ErrorBanner(message: message) }.listRowBackground(Color.clear) }
-            if let message = admin.infoMessage { Section { InfoBanner(message: message) }.listRowBackground(Color.clear) }
-
-            Section("Import products (JSON)") {
-                Button {
-                    Task { await admin.importBundled() }
-                } label: {
-                    Label("Import sample Bangladeshi products", systemImage: "square.and.arrow.down")
-                }
-                TextField("https://…/products.json", text: $remoteURL)
-                    .keyboardType(.URL)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                Button {
-                    Task { await admin.importRemote(urlString: remoteURL) }
-                } label: {
-                    Label("Import from URL", systemImage: "network")
-                }
-                .disabled(remoteURL.trimmed.isEmpty)
-                if admin.isWorking { ProgressView() }
-            }
-            .disabled(admin.isWorking)
-
-            Section("Products (\(productsVM.products.count))") {
+            Section {
                 if productsVM.products.isEmpty {
-                    Text("No products yet. Import samples or tap + to add one.").foregroundStyle(.secondary)
+                    Text("No products yet. Tap + to add your first product.")
+                        .foregroundStyle(.secondary)
                 }
                 ForEach(productsVM.products) { product in
                     NavigationLink {
                         ProductFormView(mode: .edit(product))
                     } label: {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(product.name).font(.subheadline.weight(.semibold))
-                            Text("\(product.brand) · \(product.price.takaString)")
-                                .font(.caption).foregroundStyle(.secondary)
-                        }
-                    }
-                    .swipeActions {
-                        Button(role: .destructive) { productToDelete = product } label: {
-                            Label("Delete", systemImage: "trash")
-                        }
+                        row(product)
                     }
                 }
+            } header: {
+                Text("Products (\(productsVM.products.count))")
+            } footer: {
+                Text("Tap a product to edit it, change its photo or delete it.")
             }
         }
         .toolbar {
@@ -74,10 +44,20 @@ struct AdminDashboardView: View {
                     .accessibilityLabel("Add product")
             }
         }
-        .confirmationDialog("Delete this product?",
-                            isPresented: Binding(get: { productToDelete != nil }, set: { if !$0 { productToDelete = nil } }),
-                            titleVisibility: .visible, presenting: productToDelete) { product in
-            Button("Delete \(product.name)", role: .destructive) { Task { await admin.delete(product) } }
+    }
+
+    private func row(_ product: Product) -> some View {
+        HStack(spacing: 12) {
+            ProductPhoto(product: product)
+                .frame(width: 52, height: 52)
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(product.name).font(.subheadline.weight(.semibold))
+                Text("\(product.brand) · \(product.price.takaString)")
+                    .font(.caption).foregroundStyle(.secondary)
+                Text(product.category)
+                    .font(.caption2).foregroundStyle(.secondary)
+            }
         }
     }
 }

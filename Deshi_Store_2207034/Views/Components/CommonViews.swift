@@ -150,7 +150,7 @@ struct ProductCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            ProductImageView(urlString: product.imageURL)
+            ProductPhoto(product: product)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
             Text(product.brand)
                 .font(.caption)

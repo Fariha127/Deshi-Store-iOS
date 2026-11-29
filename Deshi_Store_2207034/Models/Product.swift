@@ -9,6 +9,7 @@ struct Product: Identifiable, Hashable, Codable {
     var countryOfOrigin: String
     var description: String
     var imageURL: String
+    var imageData: String       // base64 JPEG chosen from the device ("" if none)
     var averageRating: Double
     var reviewCount: Int
     var recommendCount: Int
@@ -27,6 +28,7 @@ extension Product {
         self.countryOfOrigin = data["countryOfOrigin"] as? String ?? "Bangladesh"
         self.description = data["description"] as? String ?? ""
         self.imageURL = data["imageURL"] as? String ?? ""
+        self.imageData = data["imageData"] as? String ?? ""
         self.averageRating = (data["averageRating"] as? NSNumber)?.doubleValue ?? 0
         self.reviewCount = (data["reviewCount"] as? NSNumber)?.intValue ?? 0
         self.recommendCount = (data["recommendCount"] as? NSNumber)?.intValue ?? 0
@@ -42,17 +44,20 @@ struct ProductDraft: Codable {
     var countryOfOrigin: String
     var description: String
     var imageURL: String?
+    var imageData: String?
 
     init(name: String, brand: String, category: String, price: Double,
-         countryOfOrigin: String, description: String, imageURL: String?) {
+         countryOfOrigin: String, description: String, imageURL: String?, imageData: String? = nil) {
         self.name = name; self.brand = brand; self.category = category; self.price = price
-        self.countryOfOrigin = countryOfOrigin; self.description = description; self.imageURL = imageURL
+        self.countryOfOrigin = countryOfOrigin; self.description = description
+        self.imageURL = imageURL; self.imageData = imageData
     }
 
     init(from product: Product) {
         self.init(name: product.name, brand: product.brand, category: product.category,
                   price: product.price, countryOfOrigin: product.countryOfOrigin,
-                  description: product.description, imageURL: product.imageURL)
+                  description: product.description, imageURL: product.imageURL,
+                  imageData: product.imageData)
     }
 
     /// Stable document ID for seed imports so re-importing never creates duplicates.
@@ -66,6 +71,7 @@ struct ProductDraft: Codable {
         if price > 10_000_000 { return "Price is too large." }
         if countryOfOrigin.trimmed.isEmpty { return "Enter the country of origin." }
         if description.trimmed.count < 10 { return "Description must be at least 10 characters." }
+        if (imageData?.count ?? 0) > 700_000 { return "That photo is too large. Choose a smaller one." }
         if let url = imageURL?.trimmed, !url.isEmpty {
             guard let parsed = URL(string: url), parsed.scheme == "https", parsed.host != nil else {
                 return "Image URL must be a valid https link."
@@ -83,7 +89,8 @@ struct ProductDraft: Codable {
             "price": price,
             "countryOfOrigin": countryOfOrigin.trimmed,
             "description": description.trimmed,
-            "imageURL": imageURL?.trimmed ?? ""
+            "imageURL": imageURL?.trimmed ?? "",
+            "imageData": imageData ?? ""
         ]
         if let productID {
             data["productId"] = productID
