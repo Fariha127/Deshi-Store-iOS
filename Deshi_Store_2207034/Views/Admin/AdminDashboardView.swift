@@ -19,25 +19,34 @@ struct AdminDashboardView: View {
     }
 
     private var content: some View {
-        List {
-            Section {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 10) {
+                Text("Products (\(productsVM.products.count))")
+                    .font(.headline)
+
                 if productsVM.products.isEmpty {
                     Text("No products yet. Tap + to add your first product.")
                         .foregroundStyle(.secondary)
+                        .padding(.vertical, 8)
                 }
+
                 ForEach(productsVM.products) { product in
                     NavigationLink {
                         ProductFormView(mode: .edit(product))
                     } label: {
                         row(product)
                     }
+                    .buttonStyle(.plain)
                 }
-            } header: {
-                Text("Products (\(productsVM.products.count))")
-            } footer: {
+
                 Text("Tap a product to edit it, change its photo or delete it.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 4)
             }
+            .padding()
         }
+        .background(Theme.background)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 NavigationLink { ProductFormView(mode: .add) } label: { Image(systemName: "plus") }
@@ -58,6 +67,13 @@ struct AdminDashboardView: View {
                 Text(product.category)
                     .font(.caption2).foregroundStyle(.secondary)
             }
+            Spacer()
+            Image(systemName: "chevron.right")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
     }
 }
