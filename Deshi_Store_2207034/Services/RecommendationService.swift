@@ -1,10 +1,3 @@
-//
-//  RecommendationService.swift
-//  Deshi_Store_2207034
-//
-//  Created by macos on 26/11/26.
-//
-
 import Foundation
 import FirebaseFirestore
 
@@ -13,8 +6,6 @@ enum RecommendationError: LocalizedError {
     var errorDescription: String? { "This product no longer exists." }
 }
 
-/// A user's recommendations live at users/{uid}/recommendations/{productId}.
-/// The public counter is products/{productId}.recommendCount, updated in the same transaction.
 struct RecommendationService {
     private let db = Firestore.firestore()
 
@@ -22,7 +13,6 @@ struct RecommendationService {
         db.collection("users").document(userID).collection("recommendations")
     }
 
-    /// Live set of product IDs this user has recommended.
     func listen(userID: String, onChange: @escaping (Result<Set<String>, Error>) -> Void) -> ListenerRegistration {
         collection(userID).addSnapshotListener { snapshot, error in
             if let error { onChange(.failure(error)); return }
@@ -30,8 +20,6 @@ struct RecommendationService {
         }
     }
 
-    /// Adds the recommendation if the user hasn't made one, otherwise removes it,
-    /// and moves the product's counter by exactly +1 / -1, atomically.
     func toggle(productID: String, userID: String) async throws {
         let productRef = db.collection("products").document(productID)
         let recRef = collection(userID).document(productID)

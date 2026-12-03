@@ -1,13 +1,5 @@
-//
-//  RecommendButton.swift
-//  Deshi_Store_2207034
-//
-//  Created by macos on 26/11/26.
-//
-
 import SwiftUI
 
-/// Yellow-outlined "like" button. Filled yellow once the current user has recommended the product.
 struct RecommendButton: View {
     let product: Product
     @EnvironmentObject private var recommendations: RecommendationsViewModel

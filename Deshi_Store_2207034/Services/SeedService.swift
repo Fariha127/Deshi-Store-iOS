@@ -15,8 +15,6 @@ enum SeedError: LocalizedError {
     }
 }
 
-/// Loads product data from the bundled JSON file or a remote REST endpoint,
-/// parsing it with Codable.
 struct SeedService {
     func loadBundled() throws -> [ProductDraft] {
         guard let url = Bundle.main.url(forResource: "products_seed", withExtension: "json") else {

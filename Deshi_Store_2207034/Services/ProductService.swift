@@ -5,7 +5,6 @@ struct ProductService {
     private let db = Firestore.firestore()
     private var collection: CollectionReference { db.collection("products") }
 
-    /// Live listener: the UI updates automatically when products or ratings change.
     func listen(onChange: @escaping (Result<[Product], Error>) -> Void) -> ListenerRegistration {
         collection.order(by: "name").addSnapshotListener { snapshot, error in
             if let error { onChange(.failure(error)); return }
@@ -13,8 +12,6 @@ struct ProductService {
             onChange(.success(items))
         }
     }
-
-    // MARK: Admin CRUD (enforced by Firestore rules)
 
     func add(_ draft: ProductDraft) async throws {
         let ref = collection.document()
@@ -29,7 +26,6 @@ struct ProductService {
         try await collection.document(id).delete()
     }
 
-    /// Creates products that don't exist yet (by slug ID). Returns how many were created.
     func importMissing(_ drafts: [ProductDraft]) async throws -> Int {
         let existing = Set(try await collection.getDocuments().documents.map(\.documentID))
         let batch = db.batch()

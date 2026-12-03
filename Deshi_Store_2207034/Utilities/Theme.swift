@@ -1,7 +1,6 @@
 import SwiftUI
 
 enum Theme {
-    /// Bangladesh flag green (#006A4E)
     static let green = Color(red: 0.0, green: 0.416, blue: 0.306)
     static let greenSoft = Color(red: 0.0, green: 0.416, blue: 0.306).opacity(0.10)
     static let background = Color(red: 0.97, green: 0.98, blue: 0.97)

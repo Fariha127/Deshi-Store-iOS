@@ -188,7 +188,6 @@ struct ProductCard: View {
     }
 }
 
-/// Two-column grid of tappable product cards with a favourite button overlay.
 struct ProductGrid: View {
     let products: [Product]
     private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
@@ -210,7 +209,6 @@ struct ProductGrid: View {
 }
 
 extension View {
-    /// Registers navigation to product details for the surrounding NavigationStack.
     func productDestination() -> some View {
         navigationDestination(for: Product.self) { ProductDetailView(product: $0) }
     }

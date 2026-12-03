@@ -7,7 +7,6 @@ final class AdminViewModel: ObservableObject {
 
     private let products = ProductService()
 
-    /// Creates (existingID == nil) or updates a product.
     func save(draft: ProductDraft, existingID: String?) async -> Bool {
         errorMessage = nil
         if let problem = draft.validationError { errorMessage = problem; return false }

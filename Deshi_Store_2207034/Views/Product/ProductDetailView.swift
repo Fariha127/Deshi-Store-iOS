@@ -12,7 +12,6 @@ struct ProductDetailView: View {
         _reviews = StateObject(wrappedValue: ReviewsViewModel(productID: product.id))
     }
 
-    /// Always show the live Firestore version so rating changes appear instantly.
     private var product: Product {
         productsVM.products.first { $0.id == initialProduct.id } ?? initialProduct
     }

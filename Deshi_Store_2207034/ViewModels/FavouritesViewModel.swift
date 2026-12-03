@@ -2,14 +2,13 @@ import Foundation
 
 @MainActor
 final class FavouritesViewModel: ObservableObject {
-    @Published private(set) var favourites: [String: Date] = [:]   // productId -> addedAt
+    @Published private(set) var favourites: [String: Date] = [:]
     @Published var errorMessage: String?
 
     private let service = FavouriteService()
     private let bag = ListenerBag()
     private var userID: String?
 
-    /// Product IDs, most recently added first.
     var orderedIDs: [String] {
         favourites.sorted { $0.value > $1.value }.map(\.key)
     }

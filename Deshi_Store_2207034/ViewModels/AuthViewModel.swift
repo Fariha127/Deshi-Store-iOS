@@ -25,7 +25,7 @@ final class AuthViewModel: ObservableObject {
     }
 
     private func authChanged(_ firebaseUser: User?) async {
-        if isRegistering { return }   // register() sets the profile itself
+        if isRegistering { return }
         guard let firebaseUser else {
             currentUser = nil
             state = .signedOut

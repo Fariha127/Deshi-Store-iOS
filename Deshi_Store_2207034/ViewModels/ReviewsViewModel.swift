@@ -17,7 +17,6 @@ final class ReviewsViewModel: ObservableObject {
         reviews.isEmpty ? 0 : Double(reviews.map(\.rating).reduce(0, +)) / Double(reviews.count)
     }
 
-    /// Number of reviews for each star value (1...5).
     func count(forStars stars: Int) -> Int { reviews.filter { $0.rating == stars }.count }
 
     func myReview(userID: String?) -> Review? {

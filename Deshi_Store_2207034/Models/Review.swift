@@ -2,7 +2,7 @@ import Foundation
 import FirebaseFirestore
 
 struct Review: Identifiable, Hashable {
-    let id: String          // equals userId: one review per user per product
+    let id: String
     let userId: String
     let userName: String
     let rating: Int

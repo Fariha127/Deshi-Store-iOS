@@ -13,7 +13,6 @@ struct ReviewService {
         db.collection("products").document(productID).collection("reviews")
     }
 
-    /// Firebase 9.6.0 has no async runTransaction, so wrap the completion-handler version.
     private func runTransaction(_ block: @escaping (Transaction, NSErrorPointer) -> Any?) async throws {
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             db.runTransaction(block) { _, error in
@@ -36,8 +35,6 @@ struct ReviewService {
         }
     }
 
-    /// Creates or replaces the user's review and updates the product's
-    /// averageRating / reviewCount in a single atomic transaction.
     func submit(productID: String, user: AppUser, rating: Int, comment: String) async throws {
         let productRef = db.collection("products").document(productID)
         let reviewRef = productRef.collection("reviews").document(user.id)
@@ -52,9 +49,9 @@ struct ReviewService {
                 var total = ((productData["averageRating"] as? NSNumber)?.doubleValue ?? 0) * Double(count)
 
                 if oldReviewSnap.exists, let old = (oldReviewSnap.data()?["rating"] as? NSNumber)?.intValue {
-                    total -= Double(old)          // editing: replace the old rating
+                    total -= Double(old)
                 } else {
-                    count += 1                    // new review
+                    count += 1
                 }
                 total += Double(rating)
 

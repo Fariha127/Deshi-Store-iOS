@@ -9,14 +9,13 @@ struct Product: Identifiable, Hashable, Codable {
     var countryOfOrigin: String
     var description: String
     var imageURL: String
-    var imageData: String       // base64 JPEG chosen from the device ("" if none)
+    var imageData: String
     var averageRating: Double
     var reviewCount: Int
     var recommendCount: Int
 }
 
 extension Product {
-    /// Builds a Product from a Firestore document.
     init?(id: String, data: [String: Any]) {
         guard let name = data["name"] as? String,
               let price = (data["price"] as? NSNumber)?.doubleValue else { return nil }
@@ -35,7 +34,6 @@ extension Product {
     }
 }
 
-/// Editable product fields (no rating data). Used by the admin form and for JSON seed import.
 struct ProductDraft: Codable {
     var name: String
     var brand: String
@@ -60,7 +58,6 @@ struct ProductDraft: Codable {
                   imageData: product.imageData)
     }
 
-    /// Stable document ID for seed imports so re-importing never creates duplicates.
     var slug: String { "\(brand)-\(name)".slug }
 
     var validationError: String? {
@@ -80,7 +77,6 @@ struct ProductDraft: Codable {
         return nil
     }
 
-    /// Firestore payload. Pass `productID` only when creating a document (adds rating counters).
     func firestoreData(productID: String? = nil) -> [String: Any] {
         var data: [String: Any] = [
             "name": name.trimmed,

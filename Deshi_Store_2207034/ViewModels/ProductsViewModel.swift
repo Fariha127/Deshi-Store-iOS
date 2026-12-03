@@ -39,7 +39,6 @@ final class ProductsViewModel: ObservableObject {
         products.filter { $0.category == category.rawValue }
     }
 
-    /// Case-insensitive search on product name or brand.
     func search(_ query: String) -> [Product] {
         let q = query.trimmed
         guard !q.isEmpty else { return [] }

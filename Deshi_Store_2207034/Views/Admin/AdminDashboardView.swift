@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The UI check below is only a convenience. Real protection comes from Firestore
-/// security rules, which reject product writes from non-admin accounts.
 struct AdminDashboardView: View {
     @EnvironmentObject private var auth: AuthViewModel
     @EnvironmentObject private var productsVM: ProductsViewModel

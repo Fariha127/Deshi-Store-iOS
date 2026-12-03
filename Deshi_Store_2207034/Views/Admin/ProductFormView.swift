@@ -6,7 +6,6 @@ enum ProductFormMode {
     case edit(Product)
 }
 
-/// Used for both "Add Product" and "Edit Product".
 struct ProductFormView: View {
     let mode: ProductFormMode
     @Environment(\.dismiss) private var dismiss
@@ -19,7 +18,7 @@ struct ProductFormView: View {
     @State private var country = "Bangladesh"
     @State private var details = ""
     @State private var imageURL = ""
-    @State private var imageData = ""            // base64 JPEG
+    @State private var imageData = ""
     @State private var previewImage: UIImage?
     @State private var pickerItem: PhotosPickerItem?
     @State private var isLoadingPhoto = false

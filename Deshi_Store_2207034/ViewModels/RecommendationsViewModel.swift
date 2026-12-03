@@ -1,10 +1,3 @@
-//
-//  RecommendationsViewModel.swift
-//  Deshi_Store_2207034
-//
-//  Created by macos on 26/11/26.
-//
-
 import Foundation
 
 @MainActor

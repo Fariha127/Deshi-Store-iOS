@@ -11,8 +11,6 @@ enum PhotoCache {
     }
 }
 
-/// Square product picture: the photo chosen from the device (stored in Firestore),
-/// else the image link, else a placeholder.
 struct ProductPhoto: View {
     let product: Product
 
